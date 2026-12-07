@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="hr" data-lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJIGIBAOO — EPK / Electronic Press Kit</title>
+<meta name="description" content="Djigibaoo — autorski rock bend iz Splita. Electronic press kit: biografija, fotografije, videi, diskografija, booking.">
+<meta property="og:title" content="DJIGIBAOO — Electronic Press Kit">
+<meta property="og:description" content="Autorski rock bend iz Splita. Biografija, foto, video, diskografija, booking.">
+<meta property="og:image" content="assets/photos/press-2026-portrait.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#0b0a0c;
+  --bg-2:#131116;
+  --bg-3:#1b181e;
+  --fg:#f2eee9;
+  --fg-dim:#a9a1a8;
+  --fg-faint:#6f6771;
+  --accent:#e0452f;
+  --accent-2:#f0a03c;
+  --line:#2a252e;
+  --maxw:1120px;
+  --sans:"Helvetica Neue",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --cond:"Oswald","Arial Narrow",Impact,var(--sans);
+}
+
+/* ---------- reset-ish ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* ---------- i18n: show only active language ---------- */
+[lang]:not(:root){display:none}
+html[data-lang="hr"] [lang="hr"],
+html[data-lang="en"] [lang="en"]{display:revert}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,40px)}
+section{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+
+.eyebrow{
+  font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 18px;display:flex;align-items:center;gap:12px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+h2{
+  font-family:var(--cond);font-weight:700;
+  font-size:clamp(30px,5.2vw,52px);line-height:1.04;letter-spacing:-.015em;
+  text-transform:uppercase;margin:0 0 28px;
+}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 1.05em}
+.lede{font-size:clamp(18px,2.1vw,22px);line-height:1.55;color:#ddd6dd}
+.dim{color:var(--fg-dim)}
+.faint{color:var(--fg-faint);font-size:14px}
+
+/* ---------- language switch ---------- */
+.langbar{
+  position:fixed;top:0;right:0;z-index:50;
+  display:flex;gap:2px;padding:12px clamp(14px,3vw,24px);
+}
+.langbar button{
+  font:600 12px/1 var(--sans);letter-spacing:.12em;
+  background:rgba(12,10,13,.72);backdrop-filter:blur(10px);
+  color:var(--fg-faint);border:1px solid var(--line);
+  padding:9px 13px;cursor:pointer;transition:.18s;
+}
+.langbar button:first-child{border-radius:3px 0 0 3px}
+.langbar button:last-child{border-radius:0 3px 3px 0;border-left:0}
+.langbar button:hover{color:var(--fg)}
+.langbar button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:min(94svh,860px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-block:0 clamp(40px,7vw,72px);border-top:0;overflow:hidden;
+}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(.82) contrast(1.06)}
+.hero-img::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,var(--bg) 2%,rgba(11,10,12,.74) 34%,rgba(11,10,12,.30) 68%,rgba(11,10,12,.62) 100%),
+    radial-gradient(120% 80% at 50% 100%,rgba(224,69,47,.16),transparent 60%);
+}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero-kicker{
+  font:600 12px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent-2);margin:0 0 20px;
+}
+.wordmark{
+  font-family:var(--cond);font-weight:700;
+  font-size:clamp(52px,13.5vw,168px);line-height:.86;letter-spacing:-.025em;
+  text-transform:uppercase;margin:0 0 22px;
+  text-shadow:0 6px 60px rgba(0,0,0,.6);
+}
+.hero-sub{font-size:clamp(17px,2.3vw,24px);line-height:1.4;margin:0 0 30px;max-width:30ch;color:#e8e1e6}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px 28px;
+  font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-dim);
+}
+.hero-meta>span{display:flex;align-items:center;gap:9px}
+.hero-meta>span::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;flex:none}
+
+/* ---------- facts strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.fact{background:var(--bg);padding:26px clamp(16px,2.6vw,28px)}
+.fact b{display:block;font-family:var(--cond);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1;letter-spacing:-.01em}
+.fact small{display:block;margin-top:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint)}
+
+/* ---------- bio ---------- */
+.bio-grid{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,60px)}
+@media(min-width:900px){.bio-grid{grid-template-columns:1.25fr .85fr;align-items:start}}
+.pull{
+  border-left:2px solid var(--accent);padding:4px 0 4px 22px;margin:30px 0;
+  font-family:var(--cond);font-weight:500;font-size:clamp(20px,2.6vw,27px);line-height:1.3;
+}
+.pull cite{display:block;margin-top:12px;font:600 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-faint);font-style:normal}
+.bio-aside img{border:1px solid var(--line)}
+.cap{margin-top:10px;font-size:12px;color:var(--fg-faint);letter-spacing:.04em}
+
+/* ---------- lineup ---------- */
+.lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.member{background:var(--bg-2);padding:28px clamp(18px,2.4vw,26px);transition:background .2s}
+.member:hover{background:var(--bg-3)}
+.member .n{font-family:var(--cond);font-weight:700;font-size:21px;line-height:1.15;text-transform:uppercase;letter-spacing:-.005em}
+.member .r{margin-top:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+
+/* ---------- videos ---------- */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,2.6vw,30px)}
+.vid{border:1px solid var(--line);background:var(--bg-2)}
+.vfacade{
+  position:relative;aspect-ratio:16/9;width:100%;padding:0;border:0;display:block;
+  background:#000;cursor:pointer;overflow:hidden;
+}
+.vfacade img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1),opacity .3s;opacity:.8}
+.vfacade:hover img{transform:scale(1.045);opacity:1}
+.vfacade .play{
+  position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;
+  background:rgba(224,69,47,.94);display:grid;place-items:center;transition:.2s;
+  box-shadow:0 8px 34px rgba(0,0,0,.5);
+}
+.vfacade:hover .play{transform:scale(1.1);background:var(--accent)}
+.vfacade .play::after{content:"";border-left:19px solid #fff;border-block:11px solid transparent;margin-left:5px}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vmeta{padding:17px 20px 19px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.vmeta .t{font-family:var(--cond);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.01em}
+.vmeta .y{font-size:12px;letter-spacing:.14em;color:var(--fg-faint);flex:none}
+
+/* ---------- photos ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(12px,1.8vw,20px)}
+.gallery figure{margin:0;position:relative;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.gallery a{display:block}
+.gallery img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;
+  background:linear-gradient(transparent,rgba(5,4,6,.9));
+  font-size:12px;letter-spacing:.06em;color:#cfc8ce;
+}
+.gallery .tall{grid-row:span 2}
+.gallery .tall img{aspect-ratio:3/4}
+
+/* ---------- discography ---------- */
+.rel{display:grid;grid-template-columns:auto 1fr;gap:4px clamp(20px,4vw,48px);align-items:baseline;border-top:1px solid var(--line);padding-block:22px}
+.rel:last-of-type{border-bottom:1px solid var(--line)}
+.rel .yr{font-family:var(--cond);font-weight:700;font-size:21px;color:var(--accent);letter-spacing:.02em}
+.rel .ttl{font-family:var(--cond);font-weight:700;font-size:clamp(20px,2.6vw,27px);text-transform:uppercase;line-height:1.15}
+.rel .sub{grid-column:2;font-size:14.5px;color:var(--fg-dim);margin:0}
+.tracks{grid-column:2;margin:14px 0 0;padding:0;list-style:none;columns:2;column-gap:36px;font-size:14.5px;color:var(--fg-dim)}
+.tracks li{counter-increment:tr;break-inside:avoid;padding:3px 0}
+.tracks li::before{content:counter(tr,decimal-leading-zero) "  ";color:var(--fg-faint);font-variant-numeric:tabular-nums}
+.tracks{counter-reset:tr}
+@media(max-width:560px){.tracks{columns:1}}
+
+/* ---------- live ---------- */
+.live-cols{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px)}
+@media(min-width:800px){.live-cols{grid-template-columns:1fr 1fr}}
+.live-cols h3{font-family:var(--cond);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--bg-2);padding:8px 14px;font-size:13.5px;color:var(--fg-dim)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--bg-2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:clamp(26px,4vw,40px)}
+.cgrid h3{font-family:var(--cond);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px}
+.cgrid a{text-decoration:none;border-bottom:1px solid var(--line);transition:.18s;display:inline-block;padding-bottom:1px}
+.cgrid a:hover{color:var(--accent-2);border-color:var(--accent-2)}
+.cgrid ul{list-style:none;margin:0;padding:0}
+.cgrid li{padding:5px 0}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--fg-faint);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="langbar">
+  <button id="btn-hr" aria-pressed="true"  onclick="setLang('hr')">HR</button>
+  <button id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-img">
+    <img src="assets/photos/live-2026-novi-sad.jpg" alt="Djigibaoo uživo, Novi Sad 2026." fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <p class="hero-kicker">
+      <span lang="hr">Electronic Press Kit</span>
+      <span lang="en">Electronic Press Kit</span>
+    </p>
+    <h1 class="wordmark">Djigibaoo</h1>
+    <p class="hero-sub">
+      <span lang="hr">Autorski rock bend iz Splita.</span>
+      <span lang="en">Original rock band from Split, Croatia.</span>
+    </p>
+    <div class="hero-meta">
+      <span>Split, HR</span>
+      <span><span lang="hr">Od 2021.</span><span lang="en">Since 2021</span></span>
+      <span>Rock / Alt-rock</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FACTS ============ -->
+<div class="facts">
+  <div class="fact"><b>50+</b><small><span lang="hr">Nastupa</span><span lang="en">Shows played</span></small></div>
+  <div class="fact"><b>2021</b><small><span lang="hr">Osnovani</span><span lang="en">Formed</span></small></div>
+  <div class="fact"><b>1</b><small><span lang="hr">Album + novi u pripremi</span><span lang="en">Album + one in the works</span></small></div>
+  <div class="fact"><b>4</b><small><span lang="hr">Člana</span><span lang="en">Members</span></small></div>
+</div>
+
+<!-- ============ BIO ============ -->
+<section id="bio">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="hr">Biografija</span><span lang="en">Biography</span></p>
+    <div class="bio-grid">
+      <div>
+        <div lang="hr">
+          <p class="lede">Djigibaoo je autorski rock bend iz Splita — Petar Stolnik, Antonio Šabić, Ivan Malenica i Josip Brkljačić. Nastali su 2021., u garažama splitskog undergrounda, i od tada su se profilirali kao jedan od najperspektivnijih bendova nove generacije na domaćoj sceni.</p>
+          <p>Prepoznatljivi su po autorskim pjesmama, snažnoj energiji i koncertima koji publiku drže budnom od prve do zadnje pjesme. Iza njih je više od pedeset nastupa diljem regije — od klupske turneje koja je krenula iz zagrebačke Tvornice kulture i završila u splitskom Otiumu, preko predgrupa Majkama, Letu Štuke i Miletu Kekinu, do festivalskih pozornica u Hrvatskoj, Bosni i Srbiji.</p>
+          <p>Zvuk im je teško strpati u jednu ladicu: dalmatinski pop-rock predznak susreće se sa slojevitim, energičnim rifovima bliskima Queens of the Stone Age i Soundgardenu. Tekstovi Petra Stolnika su priče o običnim ljudima — ono što se dogodilo nekom od njih ili nekom bliskom.</p>
+          <p>Prvijenac <strong>„Iz noći u dan”</strong> izašao je 2024. za etiketu Šapat, najavljen nizom singlova i spotova. Bend snima, producira i miksa sâm; mastering potpisuje Ivan Božanić. Od tada su s <strong>„Mrak”</strong>, <strong>„Slučajan susret”</strong>, <strong>„Adio”</strong>, <strong>„Divlje slobodna”</strong> i <strong>„To je to”</strong> otvorili novo poglavlje — mračnije, gitarističkije i osobnije. Cijeli novi album najavljen je za kraj 2026.</p>
+          <blockquote class="pull">„Naša nova era je ljuća, glasnija i rokerskija.”<cite>Antonio Šabić · Glazba.hr</cite></blockquote>
+        </div>
+        <div lang="en">
+          <p class="lede">Djigibaoo are an original rock band from Split, Croatia — Petar Stolnik, Antonio Šabić, Ivan Malenica and Josip Brkljačić. Formed in 2021 in the garages of Split's underground, they have since become one of the most promising bands of the new generation on the Croatian scene.</p>
+          <p>They are known for original songwriting, raw energy and live shows that hold a room from the first song to the last. More than fifty concerts across the region sit behind them — a club tour that opened at Zagreb's Tvornica kulture and closed at Otium in Split, support slots for Majke, Letu Štuke and Mile Kekin, and festival stages across Croatia, Bosnia and Serbia.</p>
+          <p>The sound resists a single label: a Dalmatian pop-rock undertow meets layered, high-energy riffing closer to Queens of the Stone Age and Soundgarden. Petar Stolnik's lyrics are stories about ordinary people — things that happened to one of them, or to someone close.</p>
+          <p>Their debut <strong>"Iz noći u dan"</strong> came out in 2024 on the Šapat label, trailed by a run of singles and videos. The band records, produces and mixes its own material; mastering is by Ivan Božanić. Since then <strong>"Mrak"</strong>, <strong>"Slučajan susret"</strong>, <strong>"Adio"</strong>, <strong>"Divlje slobodna"</strong> and <strong>"To je to"</strong> have opened a new chapter — darker, more guitar-driven and more personal. A full new album is announced for late 2026.</p>
+          <blockquote class="pull">"Our new era is fiercer, louder and more rock'n'roll."<cite>Antonio Šabić · Glazba.hr</cite></blockquote>
+        </div>
+      </div>
+
+      <aside class="bio-aside">
+        <img src="assets/photos/press-2026-portrait.jpg" alt="Djigibaoo — press 2026">
+        <p class="cap">Djigibaoo, 2026.</p>
+        <blockquote class="pull" style="margin-top:34px">
+          <span lang="hr">„Neno Belan na steroidima.”</span>
+          <span lang="en">"Neno Belan on steroids."</span>
+          <cite>Rock Portal · „Iz noći u dan”</cite>
+        </blockquote>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINEUP ============ -->
+<section id="postava">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="hr">Postava</span><span lang="en">Line-up</span></p>
+    <h2><span lang="hr">Tko svira</span><span lang="en">The band</span></h2>
+    <div class="lineup">
+      <div class="member"><div class="n">Petar Stolnik</div><div class="r"><span lang="hr">Vokal · Gitara</span><span lang="en">Vocals · Guitar</span></div></div>
+      <div class="member"><div class="n">Antonio Šabić</div><div class="r"><span lang="hr">Gitara · Prateći vokal</span><span lang="en">Guitar · Backing vocals</span></div></div>
+      <div class="member"><div class="n">Ivan Malenica</div><div class="r"><span lang="hr">Bas</span><span lang="en">Bass</span></div></div>
+      <div class="member"><div class="n">Josip Brkljačić</div><div class="r"><span lang="hr">Bubnjevi</span><span lang="en">Drums</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section id="video">
+  <div class="wrap">
+    <p class="eyebrow">Video</p>
+    <h2><span lang="hr">Službeni spotovi</span><span lang="en">Official videos</span></h2>
+    <p class="lede dim" style="max-width:62ch;margin-bottom:38px">
+      <span lang="hr">Svi službeni spotovi, od najnovijeg prema najstarijem.</span>
+      <span lang="en">Every official music video, newest to oldest.</span>
+    </p>
+    <div class="videos">
+
+      <article class="vid">
+        <button class="vfacade" data-yt="cW54xk1B-b8" aria-label="Play: Djigibaoo — To je to">
+          <img src="assets/video/cW54xk1B-b8.jpg" alt="Djigibaoo — To je to"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">To je to</span><span class="y">2026</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="tmVbaqrs-FY" aria-label="Play: Djigibaoo — Divlje slobodna">
+          <img src="assets/video/tmVbaqrs-FY.jpg" alt="Djigibaoo — Divlje slobodna"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Divlje slobodna</span><span class="y">2026</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="FHDWlZdFNkI" aria-label="Play: Djigibaoo — Adio">
+          <img src="assets/video/FHDWlZdFNkI.jpg" alt="Djigibaoo — Adio"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Adio</span><span class="y">2026</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="0H-BwtWn9DQ" aria-label="Play: Djigibaoo — Slučajan susret">
+          <img src="assets/video/0H-BwtWn9DQ.jpg" alt="Djigibaoo — Slučajan susret"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Slučajan susret</span><span class="y">2026</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="jlPM3_9LmXA" aria-label="Play: Djigibaoo — Mrak">
+          <img src="assets/video/jlPM3_9LmXA.jpg" alt="Djigibaoo — Mrak"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Mrak</span><span class="y">2025</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="TJwRoCtmSYQ" aria-label="Play: Djigibaoo — Čimavica">
+          <img src="assets/video/TJwRoCtmSYQ.jpg" alt="Djigibaoo — Čimavica"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Čimavica</span><span class="y">2024</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="DGwOkL1NB4s" aria-label="Play: Djigibaoo — Lako je">
+          <img src="assets/video/DGwOkL1NB4s.jpg" alt="Djigibaoo — Lako je"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Lako je</span><span class="y">2024</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="jrJPKAH3FSM" aria-label="Play: Djigibaoo — Začaran">
+          <img src="assets/video/jrJPKAH3FSM.jpg" alt="Djigibaoo — Začaran"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Začaran</span><span class="y">2024</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="lP43yJ2VdcE" aria-label="Play: Djigibaoo — Ispod kušina">
+          <img src="assets/video/lP43yJ2VdcE.jpg" alt="Djigibaoo — Ispod kušina"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Ispod kušina</span><span class="y">2023</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="yTb02RmaBPc" aria-label="Play: Djigibaoo feat. Gastra — Sonja">
+          <img src="assets/video/yTb02RmaBPc.jpg" alt="Djigibaoo feat. Gastra — Sonja"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Sonja <span class="faint">feat. Gastra</span></span><span class="y">2023</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="LgRDn7JM_YQ" aria-label="Play: Djigibaoo — Paranoje">
+          <img src="assets/video/LgRDn7JM_YQ.jpg" alt="Djigibaoo — Paranoje"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Paranoje</span><span class="y">2023</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="AD74LLuFP_M" aria-label="Play: Djigibaoo — Žuti mjesec">
+          <img src="assets/video/AD74LLuFP_M.jpg" alt="Djigibaoo — Žuti mjesec"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Žuti mjesec</span><span class="y">2022</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="Ngvw5hbCYxI" aria-label="Play: Djigibaoo — Ćao Bao">
+          <img src="assets/video/Ngvw5hbCYxI.jpg" alt="Djigibaoo — Ćao Bao"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Ćao Bao</span><span class="y">2021</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="NuNb1qUN-j0" aria-label="Play: Djigibaoo — Krug">
+          <img src="assets/video/NuNb1qUN-j0.jpg" alt="Djigibaoo — Krug"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">Krug</span><span class="y">2021</span></div>
+      </article>
+
+      <article class="vid">
+        <button class="vfacade" data-yt="m-5U1Zho9oY" aria-label="Play: Djigibaoo — I tu te se sitin">
+          <img src="assets/video/m-5U1Zho9oY.jpg" alt="Djigibaoo — I tu te se sitin"><span class="play"></span>
+        </button>
+        <div class="vmeta"><span class="t">I tu te se sitin</span><span class="y">2020</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOTO ============ -->
+<section id="foto">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="hr">Fotografije</span><span lang="en">Photos</span></p>
+    <h2><span lang="hr">Press foto</span><span lang="en">Press photos</span></h2>
+    <div class="gallery">
+      <figure>
+        <a href="assets/photos/live-2026-novi-sad.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/live-2026-novi-sad.jpg" alt="Djigibaoo uživo, Gerila Bar, Novi Sad, 2026.">
+        </a>
+        <figcaption><span lang="hr">Gerila Bar, Novi Sad, 2026. · foto: Moć Muzike</span><span lang="en">Gerila Bar, Novi Sad, 2026 · photo: Moć Muzike</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/live-2026-marina-pesic.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/live-2026-marina-pesic.jpg" alt="Djigibaoo uživo, 2026.">
+        </a>
+        <figcaption><span lang="hr">Uživo, 2026. · foto: Marina Pešić</span><span lang="en">Live, 2026 · photo: Marina Pešić</span></figcaption>
+      </figure>
+      <figure class="tall">
+        <a href="assets/photos/press-2026-bandcamp.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/press-2026-bandcamp.jpg" alt="Djigibaoo press foto, 2026.">
+        </a>
+        <figcaption><span lang="hr">Press, 2026.</span><span lang="en">Press, 2026</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/press-2026-portrait.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/press-2026-portrait.jpg" alt="Djigibaoo press portret, 2026.">
+        </a>
+        <figcaption><span lang="hr">Press, 2026.</span><span lang="en">Press, 2026</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/press-2025-mrak.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/press-2025-mrak.jpg" alt="Djigibaoo, era „Mrak”">
+        </a>
+        <figcaption><span lang="hr">Era „Mrak”, 2025.</span><span lang="en">"Mrak" era, 2025</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/live-ig-band.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/live-ig-band.jpg" alt="Djigibaoo na pozornici">
+        </a>
+        <figcaption><span lang="hr">Uživo · foto: Moć Muzike</span><span lang="en">Live · photo: Moć Muzike</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/photos/live-ig-petar.jpg" target="_blank" rel="noopener">
+          <img src="assets/photos/live-ig-petar.jpg" alt="Petar Stolnik uživo">
+        </a>
+        <figcaption><span lang="hr">Petar Stolnik uživo · foto: Moć Muzike</span><span lang="en">Petar Stolnik live · photo: Moć Muzike</span></figcaption>
+      </figure>
+    </div>
+    <p class="cap" style="margin-top:22px">
+      <span lang="hr">Klik na fotografiju otvara verziju pune veličine. Za hi-res materijal javite se na kontakt niže.</span>
+      <span lang="en">Click a photo for the full-size version. For hi-res press material, use the contact below.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ DISKOGRAFIJA ============ -->
+<section id="diskografija">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="hr">Diskografija</span><span lang="en">Discography</span></p>
+    <h2><span lang="hr">Izdanja</span><span lang="en">Releases</span></h2>
+
+    <div class="rel">
+      <span class="yr">2026</span>
+      <span class="ttl">To je to · Divlje slobodna</span>
+      <p class="sub">
+        <span lang="hr">Singlovi, listopad 2026. „To je to” je sirova i beskompromisna priča o svijetu oko nas i o životu po vlastitim pravilima.</span>
+        <span lang="en">Singles, October 2026. "To je to" is a raw, uncompromising take on the world around us and on living by your own rules.</span>
+      </p>
+    </div>
+
+    <div class="rel">
+      <span class="yr">2026</span>
+      <span class="ttl">Adio · Slučajan susret</span>
+      <p class="sub">
+        <span lang="hr">Singlovi s nadolazećeg albuma. „Adio” nosi osobnu priču posvećenu pokojnom prijatelju Petra Stolnika; spot režiraju Matea Parat i Josip Brkljačić, snima i montira Marino Vrca.</span>
+        <span lang="en">Singles from the upcoming album. "Adio" carries a personal story dedicated to a late friend of Petar Stolnik; the video was directed by Matea Parat and Josip Brkljačić, shot and edited by Marino Vrca.</span>
+      </p>
+    </div>
+
+    <div class="rel">
+      <span class="yr">2025</span>
+      <span class="ttl">Mrak</span>
+      <p class="sub">
+        <span lang="hr">Singl · prva najava nove ere. Gostuje splitski operni pjevač Mateo Đikić; spot sniman u Zablaću kraj Šibenika u režiji Marina Vrce.</span>
+        <span lang="en">Single · the first signal of the new era. Features Split opera singer Mateo Đikić; the video was shot in Zablaće near Šibenik, directed by Marino Vrca.</span>
+      </p>
+    </div>
+
+    <div class="rel">
+      <span class="yr">2024</span>
+      <span class="ttl">Iz noći u dan</span>
+      <p class="sub">
+        <span lang="hr">Debitantski album · Šapat. Gosti: Frane Mihalj (truba), Damjan Grubić (trombon), Gastra (rap na „Sonja”). Mastering: Ivan Božanić.</span>
+        <span lang="en">Debut album · Šapat. Guests: Frane Mihalj (trumpet), Damjan Grubić (trombone), Gastra (rap on "Sonja"). Mastered by Ivan Božanić.</span>
+      </p>
+      <ol class="tracks">
+        <li>Začaran</li><li>Lako je</li><li>Bube</li><li>Opet sam dolje</li><li>Prema dnu</li>
+        <li>Beštija</li><li>Čimavica</li><li>Ispod kušina</li><li>Sonja</li><li>Paranoje</li>
+      </ol>
+    </div>
+
+    <div class="rel">
+      <span class="yr">2022</span>
+      <span class="ttl">Žuti mjesec</span>
+      <p class="sub">
+        <span lang="hr">Singl · nakon „I tu te se sitin”, „Krug” i „Cao bao”. Produkcija i miks: Marina Cecić (Cec Production).</span>
+        <span lang="en">Single · following "I tu te se sitin", "Krug" and "Cao bao". Produced and mixed by Marina Cecić (Cec Production).</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE ============ -->
+<section id="live">
+  <div class="wrap">
+    <p class="eyebrow">Live</p>
+    <h2><span lang="hr">Na pozornici</span><span lang="en">On stage</span></h2>
+    <div class="live-cols">
+      <div>
+        <h3><span lang="hr">Svirali kao predgrupa</span><span lang="en">Supported</span></h3>
+        <ul class="tags" style="margin-bottom:34px">
+          <li>Majke</li>
+          <li>Letu Štuke</li>
+          <li>Mile Kekin</li>
+        </ul>
+
+        <h3><span lang="hr">Odabrani nastupi</span><span lang="en">Selected shows</span></h3>
+        <ul class="tags">
+          <li>Tvornica kulture, Zagreb</li>
+          <li>Otium, Split</li>
+          <li>Hala 2, Novi Sad</li>
+          <li>Gerila Bar, Novi Sad</li>
+          <li>SASopen Rock Edition</li>
+          <li>Lovestock Festival</li>
+          <li>Gljevstock, Gljev</li>
+          <li>Craft Beer Fest, Sinj</li>
+          <li>Pajol Bar, Rijeka</li>
+          <li>Blues Bar, Benkovac</li>
+          <li>Beton kino / Dom mladih, Split</li>
+          <li>Koprivnica</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="hr">Format</span><span lang="en">Format</span></h3>
+        <div lang="hr">
+          <p class="dim">Četveročlani bend: vokal/gitara, gitara, bas, bubnjevi. Sviraju klubove, festivale i otvorene pozornice; setovi od 45 minuta do 2 sata, autorski program.</p>
+          <p class="dim">Tehnički rider, stage plot i hi-res foto materijal šaljemo na upit.</p>
+        </div>
+        <div lang="en">
+          <p class="dim">Four-piece: vocals/guitar, guitar, bass, drums. Clubs, festivals and open-air stages; sets from 45 minutes up to 2 hours of original material.</p>
+          <p class="dim">Technical rider, stage plot and hi-res press photos available on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="hr">Kontakt</span><span lang="en">Contact</span></p>
+    <h2><span lang="hr">Booking i press</span><span lang="en">Booking &amp; press</span></h2>
+    <div class="cgrid">
+      <div>
+        <h3><span lang="hr">Booking</span><span lang="en">Booking</span></h3>
+        <ul>
+          <li><a href="mailto:djigibaoo@gmail.com">djigibaoo@gmail.com</a></li>
+          <!-- TODO: dodaj booking telefon, npr. <li><a href="tel:+385...">+385 ...</a></li> -->
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="hr">Slušaj</span><span lang="en">Listen</span></h3>
+        <ul>
+          <li><a href="https://open.spotify.com/artist/38RTmozXn2V6P9xwLUpcHx" target="_blank" rel="noopener">Spotify</a></li>
+          <li><a href="https://djigibaoo.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></li>
+          <li><a href="https://music.apple.com/hr/artist/djigibaoo/1594684347" target="_blank" rel="noopener">Apple Music</a></li>
+          <li><a href="https://www.youtube.com/@djigibaoo" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="hr">Prati</span><span lang="en">Follow</span></h3>
+        <ul>
+          <li><a href="https://www.instagram.com/djigibaoo_official/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@djigibaoo_official" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.facebook.com/djigibaoo" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="hr">Baza</span><span lang="en">Based in</span></h3>
+        <ul>
+          <li class="dim">Split, <span lang="hr">Hrvatska</span><span lang="en">Croatia</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Djigibaoo</span>
+    <span class="faint"><span lang="hr">Electronic Press Kit</span><span lang="en">Electronic Press Kit</span></span>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('btn-hr').setAttribute('aria-pressed', l === 'hr');
+  document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
+  try { localStorage.setItem('djigibaoo-lang', l); } catch (e) {}
+}
+try {
+  var saved = localStorage.getItem('djigibaoo-lang');
+  if (saved === 'en' || saved === 'hr') setLang(saved);
+} catch (e) {}
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Click-to-load YouTube — no third-party requests until the user asks for one. */
+document.querySelectorAll('.vfacade').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen = true;
+    f.title = btn.getAttribute('aria-label').replace(/^Play:\s*/, '');
+    btn.replaceWith(f);
+  });
+});
+</script>
+</body>
+</html>
